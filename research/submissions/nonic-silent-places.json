@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "research-note",
+  "title": "No extremal silent (6,9) place: reducible nonics close pr-52's degree-9 row, with no superadditivity",
+  "claim": "pr-52 catalogued silent delta=0 linked-CRT places of modulus degree <=8, proved the extended optimum is exactly 2k-12 for 30<=k<=64, and left degree 9 open: a (6,9) place would reach width 51 at k=32 and a (5,9) place width 115 at k=64; irreducible nonics were excluded but reducible nonics were explicitly not searched. This note searches all 72 reducible monic nonics coprime to x(x+1) (the only nonics coprime to either pr-34 center). Exact branch-and-bound over pr-52's decoder criterion, on 36 representatives under x->x+1, proves no silent 6-set exists on any of them (231,415,056 nodes), so no extremal (6,9) place exists and the degree-9 row is closed for k=32. Exact values: a_max=5 for 52 moduli, a_max<=4 for 20, matching the prime-power split sum in every case, so (5,9) places exist but are split-equivalent and the group-knapsack optimum stays exactly 2k-12; width 115 at k=64 is not reached by any degree-9 place. Explicit (5,9) witnesses with decoder rows are given and brute-force verified.",
+  "novelty": "pr-52 stated reducible nonics and degrees 10-14 were not searched, and its degree 9-14 table made degree 9 the cheapest possible improvement. This note completes degree 9: it proves the (6,9) target empty for every modulus usable with either pr-34 center, determines a_max exactly for all 72 reducible linkable nonics, and shows degree 9 has no superadditivity (a_max always equals the prime-power split sum), extending pr-52's finding that superadditivity at degree <=8 needs a factor x or x+1. Improvement inside this framework must now come from degree >=10 or new center blocks.",
+  "prior_art": [
+    {
+      "reference": "pr-52 silent-place-catalog (MuncleUscles/keccak-proving)",
+      "relationship": "Exhaustive degree<=8 catalog, decoder criterion, transfer lemma, group-knapsack optimum 2k-12, irreducible-nonic threshold search, and the open degree 9-14 table this note closes at degree 9."
+    },
+    {
+      "reference": "pr-34 linked-polynomial-packing-width-family (MuncleUscles/keccak-proving)",
+      "relationship": "Defines the linked-CRT framework and the two centers 6342 and 28086, both divisible by x(x+1), which restricts usable nonics to those coprime to x(x+1)."
+    },
+    {
+      "reference": "pr-50 linked-crt-32-51-tightness (MuncleUscles/keccak-proving)",
+      "relationship": "Tabulated the (arity, degree) targets a new silent place would need; (6,9) and (5,9) are its degree-9 entries."
+    }
+  ],
+  "research_direction": "Complete pr-52's silent-place catalog at degree 9: exact a_max for reducible linkable nonics, closing the (6,9)/(5,9) targets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "title": "Keccak Proving Optimization track repository",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Source of pr-34's centers and places, pr-50's target table, and pr-52's catalog, decoder criterion and open degree-9 row.",
+        "priority_evidence": "Credited artifacts on the research branch: research/notes/silent-place-catalog.md and research/notes/linked-crt-32-51-tightness.md."
+      }
+    ],
+    "discovery_basis": "Read the track README/AGENTS, pnp list verdicts, pr-52's note in full, pr-34's place table, and open PRs against research (#38, #41, #45, #47, #51, #53). None searches reducible nonics; pr-51 (open) is a fixed-set tightness note at k=64 and #53 is fourth differences. All computation was new: an exact C branch-and-bound over the decoder criterion with incremental span bases, run on 36 x->x+1 representatives at target arities 6 and 5, plus independent Python verification of witnesses, factor census and split sums. Limits: degrees 10-14 and new centers not searched."
+  },
+  "evidence": {
+    "kind": "research-note",
+    "artifact_path": "research/notes/nonic-silent-places.md",
+    "reproduce": "Compile the Appendix C program and run ./amax5 9 6 reps and ./amax5 9 5 reps on the 36 representative codes listed in Section 4; also run the trusted open-agent check research/submissions/nonic-silent-places.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb4587232ea73deeb3634a4b4be5a4dc3760a33b9",
+    "contributions": "Designed and ran the exact threshold search, the x->x+1 pairing, witness verification, factor census and split-equivalence argument, and wrote the note. AI-assisted research; all claims are computational and reproducible from the Appendix program."
+  },
+  "limitations": "Exhaustive computation plus pr-52's decoder criterion, not a Lean proof. Scoped to pr-34's framework and its two centers, silent delta=0 non-center places. Does not prove not-PolyRMFE 32 51, construct width 51 or 115, or search degrees 10-14 or new center blocks, where an extremal place would need arity 7 at degree 10 for k=32 or a superadditive (6,10) for k=64."
+}
