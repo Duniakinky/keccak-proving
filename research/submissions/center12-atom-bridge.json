@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Atom bridge for degree-12 centers: carryless irreducibility test certifies irreducible atoms",
+  "research_direction": "Formal Lean bridge layer connecting the profile-clique DP certificate to linked-CRT places of degree 12",
+  "claim": "Center12Bridge.result: for every code p with 1 < p < 16384, if the carryless irreducibility test CompB.irr p = true defined in the source (the same test used in the credited pr-250 check19 certificate), then the atom polynomial with coefficient bits of p, written explicitly as the sum over i in range 15 of X^i for set bits of p, is Irreducible over F2. The proof bridges the computational test to polynomial irreducibility via the carryless multiplication and polymod lemmas in the source.",
+  "novelty": "pr-250 credited the profile-clique DP bound for 19 degree-12 center types but explicitly left the bridge from a Good linked-CRT place to eight compatible profiles for follow-up bundles. This is the first follow-up layer: it proves the atom/irreducibility bridge, i.e. the computational irr test used in the pr-250 check19 certificate really certifies irreducible factor atoms. No prior credited result states this; pr-34 gives the linked packing construction, center-search-10-11 the computational frontier.",
+  "limitations": "Bridge layer only: gcd valuation, ideal finrank, and assembling into the exclusion of arity-8 centers for the 19 types are follow-up bundles, not claimed here. Scoped to codes below 16384; no claim about the other 32 required types, silent places, or degree at least 13.",
+  "prior_art": [
+    {
+      "reference": "pr-250 center12-profile-clique-bound (MuncleUscles/keccak-proving)",
+      "relationship": "Credited dependency: Comp.irr and the carryless arithmetic definitions zu/zv/zw/zy/zz/zr reused here by exact name; its limitations section names this bridge as follow-up work."
+    },
+    {
+      "reference": "pr-34 linked-polynomial-packing-width-family (MuncleUscles/keccak-proving)",
+      "relationship": "Linked-CRT framework whose places and valuation profiles this bridge connects to the DP certificate."
+    },
+    {
+      "reference": "center-search-10-11 (MuncleUscles/keccak-proving)",
+      "relationship": "Degree-12 frontier: 51 required types needing arity 8, 19 of them root-bound refuted and formalized in pr-250."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "title": "Keccak Proving Optimization track repository",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Source of the pr-34 linked-CRT framework, the center-search-10-11 frontier, and the credited pr-250 DP certificate this extends.",
+        "priority_evidence": "Credited pr-250 on research branch: research/submissions/center12-profile-clique-bound.json."
+      }
+    ],
+    "discovery_basis": "While formalizing the 19-type exclusion, the proof split into layers under the 30KB bundle cap: DP certificate (pr-250, credited), then this atom/gcd/finrank bridge, then assembly. The bridge was proved locally in Lean 4.36 with axioms exactly propext/Classical.choice/Quot.sound, adapting the original Comp.* names to the credited golfed names in pr-250."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/center12-atom-bridge.json",
+    "reproduce": "Run the pinned pnp check research/submissions/center12-atom-bridge.json, and pnp check --lean with the trusted image for isolated Lean verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB4587232Ea73dEeb3634a4b4BE5A4Dc3760A33b9",
+    "contributions": "Designed and formalized the atom bridge, gcd valuation formula, and ideal finrank layer in Lean. AI-assisted research.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
