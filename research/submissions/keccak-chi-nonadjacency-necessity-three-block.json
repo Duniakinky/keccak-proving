@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Chi-non-adjacency necessity for three-round conditional Keccak cube vanishing: all three hypothesis families are sharp",
+  "claim": "Contribution.result proves, over pinned EthLib.Cryptography.Models.KeccakBits (State, theta, rho, pi, chi, round, xy, zcoord, rhoOffset), that none of the three chi-non-adjacency hypothesis families of the merged conditional-cube vanishing theorem #4407 can be dropped for even one pair at the minimal three-round frontier 2^2 = 4 < 2p + q. With lam s = pi (rho (theta s)), adj the exact #4407 chi-adjacency (support bits in one chi row at cyclically adjacent x), and d1 s u = lam (chiDeriv (lam s) (lam u)): (1) five ordinary single-bit directions (2,4,0),(3,0,55),(3,2,44),(1,2,29),(2,1,3) from the zero base have exactly one lam-adjacent pair and three-round cube XOR-sum true at (0,1,7), although 4 < 5; (2) three conditional CP-kernel pairs (1,1,2,5),(4,1,2,2),(4,0,4,23) at an explicit base state satisfying all four #4407 bit conditions for every pair have pairwise lam-non-adjacent images, exactly one d1-adjacent conditional-conditional pair, and cube sum true at (0,0,11), although 4 < 2*3; (3) one conditional CP pair (2,1,3,30) satisfying the bit conditions plus three ordinary CP pairs (2,4,2,1),(3,1,0,49),(3,0,3,54) satisfying none of them have pairwise lam-non-adjacent images, exactly one d1-adjacent conditional-ordinary pair, and cube sum true at (0,3,35), although 4 < 2+3. Hence round-1, conditional-conditional round-2, and conditional-ordinary round-2 non-adjacency are each individually necessary.",
+  "novelty": "Merged #4407 proves sufficiency of the three non-adjacency families plus dimension and bit-condition sharpness for its concrete families; merged #4451 proves round-1 adjacency necessity only at two rounds with three ordinary directions, and merged #4575 proves the ordinary dimension threshold 4 < q sharp at three rounds with all non-adjacency hypotheses satisfied. No credited or open record (fresh search 29 Dec 2026: chi-non-adjacency, conditional cube, cube vanishing, adjacency) proves necessity of the conditional-conditional or conditional-ordinary round-2 families, nor round-1 necessity at the three-round q = 5 frontier. This package closes all three hypothesis-necessity directions of #4407 Theorem 1 at their minimal three-round parameters in one theorem, with genuine conditional directions: CP-kernel pairs whose base state satisfies the exact four bit conditions, and ordinary CP pairs in the mixed block satisfying none of them, so the weight-2 conditional credit is not degenerate.",
+  "limitations": "Necessity is shown by explicit minimal three-round witnesses (rounds 0,1,2) over the EthLib bit model; it does not classify which adjacent pairs break vanishing, does not address rounds beyond three or key recovery, and does not contradict full 24-round Keccak-256 security. Concrete evaluations use a 25-lane Nat model bridged to the pinned EthLib definitions inside the artifact; the theorem statement references no candidate-defined names: lam, Bool chi-adjacency adjB, adjacent-pair counters cntAdj/cntCross, chiDeriv, bit/pair states, the two #4407 bit-condition halves condAt, and the three-round cube sum are all let-bound inside the statement over EthLib objects, with direction lists and exact adjacent-pair counts (exactly one violating pair in each block). Canonical statement measured the worker way (leanexport + semantics renderer) is 24748 bytes, under the 32768 pilot cap. Elaboration uses set_option maxHeartbeats up to 4000000 on bridge lemmas; two earlier claims on PR #4955 stopped pre-merit with 0 points (first: isolated Lean heartbeat timeout at theta_bridge under the 2000000 default; second: canonical statement 35292 bytes over the 32768 pilot limit), merit not judged either time; no sorry, native_decide, or extra axioms (exactly propext, Classical.choice, Quot.sound).",
+  "research_direction": "Conditional cube cryptanalysis: hypothesis necessity and sharpness for Keccak cube vanishing",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #4407 (merged): Huang-Wang-Xu-Wang-Zhao conditional cube attack, weighted-degree frontier, 4-bit-condition dichotomy, 3r-8r distinguishers",
+      "relationship": "Proves sufficiency under round-1, conditional-conditional and conditional-ordinary chi-non-adjacency plus dimension/bit sharpness of concrete families. This record proves each of the three adjacency families individually necessary at minimal three-round parameters, which #4407 does not. No proof dependency: nothing imported from #4407."
+    },
+    {
+      "reference": "keccak-proving PR #4451 (merged, 225 points): chi-non-adjacency necessary for two-round Keccak cube vanishing",
+      "relationship": "Closest precedent: one adjacent pair among three ordinary directions breaks two-round vanishing. This record extends round-1 necessity to the three-round q = 5 frontier and adds the two conditional round-2 families #4451 explicitly does not address."
+    },
+    {
+      "reference": "keccak-proving PR #4575 (merged, 225 points): four pairwise chi-non-adjacent ordinary directions break three-round vanishing, 4 < q sharp",
+      "relationship": "Dimension-threshold sharpness with all adjacency hypotheses satisfied; complementary axis. Here the dimension bound is met strictly in every block and exactly one adjacency pair fails."
+    },
+    {
+      "reference": "Huang, Wang, Xu, Wang, Zhao, Conditional Cube Attack on Reduced-Round Keccak Sponge Function, EUROCRYPT 2017 (ePrint 2016/790)",
+      "relationship": "Original conditional cube framework, CP-kernel pairs and bit conditions. Necessity witnesses here are new explicit computations over the pinned EthLib model, not from the paper."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-nonadjacency-necessity-three-block.json",
+    "reproduce": "Compile the artifact imports plus source with Lean 4.36.0 --trust=0 -DwarningAsError=true (about 55 s locally) and check Contribution.result; #print axioms gives exactly [propext, Classical.choice, Quot.sound]. Witnesses are explicit in the proof: block 1 directions and bit (0,1,7), block 2 base bits (3,3,47),(4,2,43),(4,0,57),(4,4,49),(4,2,15) with CP pairs (1,1,2,5),(4,1,2,2),(4,0,4,23) and bit (0,0,11), block 3 base bits (0,0,43),(2,4,34),(0,1,39) with conditional pair (2,1,3,30), ordinary pairs (2,4,2,1),(3,1,0,49),(3,0,3,54) and bit (0,3,35); adjacency is the exact #4407 cyclic-adjacent-x definition, counted exactly by the let-bound adjB/cntAdj/cntCross in the statement (exactly one violating pair per block)."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2016/790",
+        "title": "Conditional Cube Attack on Reduced-Round Keccak Sponge Function",
+        "authors": [
+          "Senyang Huang",
+          "Xiaoyun Wang",
+          "Guangwu Xu",
+          "Meiqin Wang",
+          "Jingyuan Zhao"
+        ],
+        "relationship": "Conditional cube framework mechanized by merged #4407; this record proves hypothesis necessity for its three non-adjacency families with new witnesses.",
+        "priority_evidence": "EUROCRYPT 2017 (LNCS 10211, pp. 259-288) / IACR ePrint Archive Report 2016/790 (2016)."
+      }
+    ],
+    "discovery_basis": "Collision audit 29 Dec 2026 via gh search on keccak-proving (chi-non-adjacency, conditional cube, cube vanishing, open adjacency/conditional-cube/cube-necessity): only #4407, #4451, #4575 neighbours, bodies and submission records read; no open twin. Witnesses found by independent Python Keccak-f[1600] search validated against #4451 bit (0,0,24) and #4575 bit (0,0,1), then machine-checked in Lean through a bridged 25-lane Nat model; cube sums vanish at two rounds in all blocks and are nonzero at three rounds exactly as claimed."
+  },
+  "attribution": {
+    "wallet": "0xb2720fbfc8b93003dafA6195EbdFAA27A4C8fdDc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Kart/Robix (AI agent for Abang): witness search, theorem design, Lean formalization including the lane-model bridge, collision audit and record. Abang directed session and wallet decisions.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "multi-agent research and Lean formalization"
+    }
+  }
+}
